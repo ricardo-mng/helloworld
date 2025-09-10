@@ -19,7 +19,7 @@ resource "random_id" "id" {
 }
 
 resource "time_sleep" "wait_5_seconds" {
-  create_duration = "5s"
+  create_duration = "3s"
 }
 
 output "hello_world" {
