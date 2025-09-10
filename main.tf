@@ -3,9 +3,9 @@ terraform {
 }
 
 variable "subject" {
-   type = string
-   default = "World"
-   description = "Subject to hello"
+  type        = string
+  default     = "World"
+  description = "Subject to hello"
 }
 
 resource "random_id" "id" {
@@ -14,6 +14,12 @@ resource "random_id" "id" {
   }
 
   byte_length = 4
+
+  depends_on = [time_sleep.wait_5_seconds]
+}
+
+resource "time_sleep" "wait_5_seconds" {
+  create_duration = "5s"
 }
 
 output "hello_world" {
